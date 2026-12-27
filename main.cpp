@@ -6,5 +6,3 @@ int main() {
               << SFML_VERSION_MINOR << '.'
               << SFML_VERSION_PATCH << '\n';
 }
-
-#screw you
