@@ -9,5 +9,5 @@ FetchContent_Declare(SFML
     GIT_TAG 3.0.2)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(bouncegame main.cpp)
+add_executable(bouncegame zen_mode.cpp)
 target_link_libraries(bouncegame PRIVATE SFML::Graphics)
