@@ -1,6 +1,8 @@
 #include <SFML/Graphics.hpp>
-#include <iostream>
+#include <random>
 #include <cmath>
+#include <string>
+
 
 sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
 {
@@ -45,6 +47,17 @@ int main()
     const float paddleWidth = 150.f;
     const float paddleHeight = 20.f;
     const float paddleSpeed = 8.f;
+    const float ballRadius = 12.f;
+
+    // random number generator
+    std::mt19937 rng(std::random_device{}());
+    std::uniform_real_distribution<float> randomSpeed(1.f, 5.f);
+    std::bernoulli_distribution goLeft(0.5);
+
+    // make the ball
+    sf::CircleShape ball(ballRadius);
+    ball.setFillColor(sf::Color::Black);
+    ball.setPosition({388.f, 650.f});
 
     // creating my window
     sf::ContextSettings settings;
@@ -53,6 +66,12 @@ int main()
     sf::RenderWindow window(sf::VideoMode({800, 800}), "Zen Mode",
                             sf::State::Windowed, settings);
     window.setFramerateLimit(60);
+
+    //veloicity and score ini
+    sf::Vector2 ballVelocity(0.f, 0.f);
+    bool waiting = true;
+    int score = 0;
+    window.setKeyRepeatEnabled(false);
 
     // creating the paddle
     sf::ConvexShape paddle = makeRoundedRect({paddleWidth, paddleHeight}, paddleHeight / 2.f);
@@ -66,6 +85,18 @@ int main()
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
+            
+            if (waiting && event->is<sf::Event::KeyPressed>())
+            {
+                float x = randomSpeed(rng);
+                if (goLeft(rng))
+                    x = -x;
+
+                ballVelocity = {x, -5.f};
+                score = 0;
+                window.setTitle("Zen Mode - Score: 0");
+                waiting = false;
+            }
         }
 
         // move left
@@ -90,8 +121,57 @@ int main()
             paddle.setPosition({windowWidth - paddleWidth, paddle.getPosition().y});
         }
 
+        //move the ball
+        ball.move(ballVelocity);
+
+        //check right and left edge
+        if (ball.getPosition().x >= 776)
+        {
+            ballVelocity.x = -ballVelocity.x;
+        }
+
+        if (ball.getPosition().x <= 0)
+        {
+            ballVelocity.x = -ballVelocity.x;
+        }
+
+        //check top
+        if (ball.getPosition().y <= 0)
+        {
+            ballVelocity.y = -ballVelocity.y;
+        }
+
+        //bounce the ball
+        bool touching = ball.getGlobalBounds().findIntersection(paddle.getGlobalBounds()).has_value();
+
+        if (touching && ballVelocity.y > 0.f)
+        {
+            ballVelocity.y = -ballVelocity.y;
+            //add score
+            score++;
+            if (score % 5 == 0 && std::abs(ballVelocity.y) < 12.f)
+            {
+                ballVelocity.x *= 1.1f;
+                ballVelocity.y *= 1.1f;
+            }
+            window.setTitle("Zen Mode - Score: " + std::to_string(score));
+            
+        }
+
+        //stop the ball if you miss it
+        if (ball.getPosition().y >= windowHeight)
+            waiting = true;
+
+        if (waiting)
+        {
+            ball.setPosition({paddle.getPosition().x + paddleWidth / 2.f - ballRadius,
+                            paddle.getPosition().y - 2.f * ballRadius});
+        }
+
+        //display
         window.clear(beige);
         window.draw(paddle);
+        window.draw(ball);
         window.display();
     }
 }
