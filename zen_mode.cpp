@@ -12,7 +12,7 @@ sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
     sf::ConvexShape shape;
     shape.setPointCount(pointsPerCorner * 4);
 
-    // circle centres: top left, top right, bottom right, bottom left
+    //corner circle edges
     const sf::Vector2f centres[4] = {
         {radius, radius},
         {size.x - radius, radius},
