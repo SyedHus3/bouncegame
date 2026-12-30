@@ -40,13 +40,19 @@ sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
 
 int main() 
 {
+    // Defining Time constant
+    sf::Clock clock;
+    float dt= clock.restart().asSeconds();
+
+
+
     // constants
     const sf::Color beige(0xF5F0DCFF);
     const float windowWidth = 800.f;
     const float windowHeight = 800.f;
     const float paddleWidth = 150.f;
     const float paddleHeight = 20.f;
-    const float paddleSpeed = 8.f;
+    const float paddleSpeed = dt *100* 8.f;
     const float ballRadius = 12.f;
 
     // random number generator
@@ -92,12 +98,14 @@ int main()
                 if (goLeft(rng))
                     x = -x;
 
-                ballVelocity = {x, -5.f};
+                ballVelocity = {x * dt, -5.f * dt};
                 score = 0;
                 window.setTitle("Zen Mode - Score: 0");
                 waiting = false;
             }
         }
+
+
 
         // move left
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
@@ -149,7 +157,7 @@ int main()
             ballVelocity.y = -ballVelocity.y;
             //add score
             score++;
-            if (score % 5 == 0 && std::abs(ballVelocity.y) < 12.f)
+            if (score % 5 == 0 && std::abs(ballVelocity.y) < 12.f * dt)
             {
                 ballVelocity.x *= 1.1f;
                 ballVelocity.y *= 1.1f;
