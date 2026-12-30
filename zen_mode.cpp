@@ -40,10 +40,8 @@ sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
 
 int main() 
 {
-    // Defining Time constant
+    // Defining Time
     sf::Clock clock;
-    float dt= clock.restart().asSeconds();
-
 
 
     // constants
@@ -52,12 +50,12 @@ int main()
     const float windowHeight = 800.f;
     const float paddleWidth = 150.f;
     const float paddleHeight = 20.f;
-    const float paddleSpeed = dt *100* 8.f;
     const float ballRadius = 12.f;
+ 
 
     // random number generator
     std::mt19937 rng(std::random_device{}());
-    std::uniform_real_distribution<float> randomSpeed(1.f, 5.f);
+    std::uniform_real_distribution<float> randomSpeed(300.f, 350.f);
     std::bernoulli_distribution goLeft(0.5);
 
     // make the ball
@@ -71,7 +69,7 @@ int main()
 
     sf::RenderWindow window(sf::VideoMode({800, 800}), "Zen Mode",
                             sf::State::Windowed, settings);
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(500);
 
     //veloicity and score ini
     sf::Vector2 ballVelocity(0.f, 0.f);
@@ -87,6 +85,10 @@ int main()
     // run the program as long as the window is open
     while (window.isOpen())
     {
+        //Changing constants
+        float dt = clock.restart().asSeconds();
+        float paddleSpeed = 400.f * dt;
+
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
@@ -98,7 +100,7 @@ int main()
                 if (goLeft(rng))
                     x = -x;
 
-                ballVelocity = {x * dt, -5.f * dt};
+                ballVelocity = {x  * dt, -325.f * dt};
                 score = 0;
                 window.setTitle("Zen Mode - Score: 0");
                 waiting = false;
@@ -157,10 +159,10 @@ int main()
             ballVelocity.y = -ballVelocity.y;
             //add score
             score++;
-            if (score % 5 == 0 && std::abs(ballVelocity.y) < 12.f * dt)
+            if (score % 5 == 0 && std::abs(ballVelocity.y) < 800.f * dt)
             {
-                ballVelocity.x *= 1.1f;
-                ballVelocity.y *= 1.1f;
+                ballVelocity.x *= 1.2f;
+                ballVelocity.y *= 1.2f;
             }
             window.setTitle("Zen Mode - Score: " + std::to_string(score));
             
