@@ -174,4 +174,6 @@ int main()
         window.draw(ball);
         window.display();
     }
+
+    // IM GOING to, and you know what im talking about
 }
