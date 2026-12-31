@@ -11,7 +11,7 @@ StandardMode::StandardMode(const sf::Font& font)
 
 void StandardMode::start(sf::RenderWindow& window)
 {
-    window.setTitle("Block Buster");
+    window.setTitle("Standard Mode");
     // Later: reset and spawn your blocks here
 }
 

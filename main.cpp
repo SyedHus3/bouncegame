@@ -11,8 +11,8 @@ int main()
 
     sf::RenderWindow window(sf::VideoMode({800, 800}), "Main Menu",
                             sf::State::Windowed, settings);
-    window.setFramerateLimit(500);
-    window.setKeyRepeatEnabled(false);
+    window.setFramerateLimit(500); 
+    window.setKeyRepeatEnabled(false); 
 
     sf::Font font;
     if (!font.openFromFile("assets/LiberationSans-Regular.ttf"))

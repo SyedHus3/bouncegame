@@ -9,9 +9,9 @@ namespace
 MainMenu::MainMenu(const sf::Font& font)
     : title(font, "PADDLE", 64),
       zenButton(makeRoundedRect(buttonSize, buttonSize.y / 2.f)),
-      zenText(font, "ZEN MODE", 28),
+      zenText(font, "Zen", 28),
       standardButton(makeRoundedRect(buttonSize, buttonSize.y / 2.f)),
-      standardText(font, "BLOCK BUSTER", 28)
+      standardText(font, "Standard", 28)
 {
     title.setFillColor(sf::Color::Black);
     centerTextInRect(title, {{0.f, 220.f}, {windowWidth, 0.f}});
