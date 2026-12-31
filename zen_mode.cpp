@@ -3,6 +3,8 @@
 #include <cmath>
 #include <string>
 
+// [ctrl F -> Later:] To find the things we need to work on later 
+
 
 sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
 {
@@ -37,6 +39,31 @@ sf::ConvexShape makeRoundedRect(sf::Vector2f size, float radius)
 
     return shape;
 }
+
+//Defining game state
+enum class GameState
+{
+    MainMenu,
+    Playing,
+    GameOver
+};
+
+enum class GameMode
+{
+  Zen,
+  BlockBuster  
+};
+
+//Creating a function that uses "MakeRoundedRect" to center text in it
+void centerTextInRect(sf::Text& text, const sf::FloatRect& rect){
+    sf::FloatRect textBounds = text.getLocalBounds();
+    text.setOrigin({textBounds.position.x + textBounds.size.x/2.f,
+                    textBounds.position.y + textBounds.size.y/2.f});
+    text.setPosition({rect.position.x + rect.size.x/2.f,
+                    rect.position.y + rect.size.y/2.f});
+     
+}
+
 
 int main() 
 {
@@ -82,6 +109,46 @@ int main()
     paddle.setFillColor(sf::Color::Black);
     paddle.setPosition({(windowWidth - paddleWidth) / 2.f, windowHeight - 75.f});
 
+    //Main menu screen
+    GameState state = GameState::MainMenu;
+    GameMode currentMode = GameMode::Zen;
+
+    sf::Font font;
+    if (!font.openFromFile("assets/LiberationSans-Regular.ttf"))
+    {
+        return -1;
+    }
+
+    //Title
+    sf::Text title(font, "PADDLE", 64);
+    title.setFillColor(sf::Color::Black);
+    sf::FloatRect titleBounds = title.getLocalBounds();
+    title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
+                 titleBounds.position.y + titleBounds.size.y / 2.f});
+    title.setPosition({windowWidth / 2.f, 220.f});
+    
+    // Button dimensions
+    const sf::Vector2f buttonSize(260.f, 65.f);
+    const float buttonRadius = buttonSize.y / 2.f;
+
+    // Zen Mode button
+    sf::ConvexShape zenButton = makeRoundedRect(buttonSize, buttonRadius);
+    zenButton.setFillColor(sf::Color::Black);
+    zenButton.setPosition({(windowWidth - buttonSize.x) / 2.f, 360.f});
+
+    sf::Text zenText(font, "ZEN MODE", 28);
+    zenText.setFillColor(beige);
+    centerTextInRect(zenText, zenButton.getGlobalBounds());
+
+    // Block buster mode button
+    sf::ConvexShape blockBusterButton = makeRoundedRect(buttonSize, buttonRadius);
+    blockBusterButton.setFillColor(sf::Color::Black);
+    blockBusterButton.setPosition({(windowWidth - buttonSize.x) / 2.f, 460.f});
+
+    sf::Text blockBusterText(font, "BLOCK BUSTER", 28);
+    blockBusterText.setFillColor(beige);
+    centerTextInRect(blockBusterText, blockBusterButton.getGlobalBounds());
+
     // run the program as long as the window is open
     while (window.isOpen())
     {
@@ -94,6 +161,64 @@ int main()
             if (event->is<sf::Event::Closed>())
                 window.close();
             
+
+
+            // Implementing the main menu
+            if(state == GameState::MainMenu)
+            {
+                if (const auto* mousePress = event->getIf<sf::Event::MouseButtonPressed>())
+                {
+                    if (mousePress->button == sf::Mouse::Button::Left)
+                    {
+                        sf::Vector2f mousePos = window.mapPixelToCoords(mousePress->position);
+
+                        if(zenButton.getGlobalBounds().contains(mousePos))
+                        {
+                            currentMode = GameMode::Zen;
+                            state = GameState::Playing;
+                            waiting = true;
+                            score = 0;
+                            window.setTitle("Zen Mode - Score: 0");
+                        }
+                        else if (blockBusterButton.getGlobalBounds().contains(mousePos))
+                        {
+                        currentMode = GameMode::BlockBuster;
+                        state = GameState::Playing;
+                        waiting = true;
+                        score = 0;
+                        window.setTitle("Block Buster - Score: 0");
+                        // Later: reset/spawn your blocks here
+                        }
+                    }
+                }
+            }
+            else if (state == GameState::Playing)
+            {
+                if (waiting && event->is<sf::Event::KeyPressed>())
+                {
+                    float x = randomSpeed(rng);
+                    if (goLeft(rng))
+                    x = -x;
+
+                    ballVelocity = {x  * dt, -325.f * dt};
+                    score = 0;
+                    window.setTitle("Zen Mode - Score: 0");
+                    waiting = false; 
+                }
+
+                //Return to main menu with Escape
+                if(const auto* key = event->getIf<sf::Event::KeyPressed>())
+                {
+                    if (key ->code == sf::Keyboard::Key::Escape)
+                    {
+                        state = GameState::MainMenu;
+                        window.setTitle("Main Menu");
+                    }
+                }
+            }
+        
+            ////////////////////////////////////////////////////////////// I CHANGE THE START EVENT TO BE INTEGTRATED WITH THE MAIN MENU, BUT ILL KEEP IT COMMENTED JIC CHANGED
+            /* 
             if (waiting && event->is<sf::Event::KeyPressed>())
             {
                 float x = randomSpeed(rng);
@@ -105,7 +230,28 @@ int main()
                 window.setTitle("Zen Mode - Score: 0");
                 waiting = false;
             }
+            */    
+           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         }
+        // when you hover the buttons they light up
+        if (state == GameState::MainMenu)
+        {
+        sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+        zenButton.setFillColor(
+            zenButton.getGlobalBounds().contains(mousePos)
+                ? sf::Color(70, 70, 70)
+                : sf::Color::Black
+        );
+
+        blockBusterButton.setFillColor(
+            blockBusterButton.getGlobalBounds().contains(mousePos)
+                ? sf::Color(70, 70, 70)
+                : sf::Color::Black
+        );
+        }
+        else if (state == GameState::Playing)
+        {
 
 
 
@@ -177,12 +323,30 @@ int main()
             ball.setPosition({paddle.getPosition().x + paddleWidth / 2.f - ballRadius,
                             paddle.getPosition().y - 2.f * ballRadius});
         }
-
-        //display
+        }
+        //display CHANGED
+        window.clear(beige);
+        if (state == GameState::MainMenu)
+        {
+            window.draw(title);
+            window.draw(zenButton);
+            window.draw(zenText);
+            window.draw(blockBusterButton);
+            window.draw(blockBusterText);
+        }
+        else if (state == GameState::Playing)
+        {
+            window.draw(paddle);
+            window.draw(ball);
+        }
+        window.display();
+        ////////////changing this too
+        /*
         window.clear(beige);
         window.draw(paddle);
         window.draw(ball);
         window.display();
+        */
     }
 
     // IM GOING to, and you know what im talking about
