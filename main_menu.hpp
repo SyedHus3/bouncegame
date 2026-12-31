@@ -20,5 +20,3 @@ private:
     sf::ConvexShape standardButton;
     sf::Text standardText;
 };
-
-//

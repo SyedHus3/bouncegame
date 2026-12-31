@@ -17,6 +17,8 @@ private:
     sf::CircleShape ball;
     sf::Vector2f ballVelocity;  // pixels per second
     bool waiting = true;
+    bool movingLeft = false;
+    bool movingRight = false;
     int score = 0;
 
     std::mt19937 rng;
