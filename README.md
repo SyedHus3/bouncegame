@@ -4,8 +4,8 @@ A small paddle-and-ball game written in C++ with [SFML 3](https://www.sfml-dev.o
 
 ## Modes
 
-- **Zen:** bounce the ball off your paddle. Each return scores a point, and the ball speeds up every five points. If you miss, the ball goes back to the paddle, ready for another attempt.
-- **Standard:** a block-breaking mode. *Coming soon.*
+- **Zen:** bounce the ball off your paddle. Each return scores a point, and the ball speeds up every five points. Where the ball lands on the paddle sets the angle it leaves at: the centre sends it straight up, and the edges send it out wide. If you miss, the ball goes back to the paddle, ready for another attempt.
+- **Standard:** a high-score mode with buffs and debuffs. *Coming soon.*
 
 ## Controls
 
@@ -16,7 +16,7 @@ A small paddle-and-ball game written in C++ with [SFML 3](https://www.sfml-dev.o
 | Move the paddle | Left and right arrow keys |
 | Return to the menu | Esc |
 
-In Zen mode, the score is shown in the window's title bar.
+Your score and high score are shown in the top-left corner. The high score is saved to `highscore.txt` beside the program and kept between sessions.
 
 ## Download
 
@@ -55,6 +55,8 @@ The program is placed in `release/` on macOS and Linux, and in `release\Release\
 | `main_menu.cpp` / `.hpp` | Title screen and buttons |
 | `zen_mode.cpp` / `.hpp` | Zen mode gameplay |
 | `standard_mode.cpp` / `.hpp` | Placeholder for Standard mode |
+| `physics.cpp` / `.hpp` | Paddle bounce angle |
+| `highscore_calc.cpp` / `.hpp` | Score display and saving high scores |
 
 ## Credits
 
@@ -64,6 +66,6 @@ Font: Liberation Sans. Its licence is included in `assets/`.
 
 ## Use of AI
 
-AI (Claude) was used substantially in this project as a learning aid and coding assistant: explaining syntax and build tooling, assisting with debugging, and writing portions of the code, including the rounded-rectangle routine, the keyboard-input handling, and the restructuring of the project into separate modules, among which was the initial main menu. The paddle, ball and wall mechanics were developed incrementally with its guidance.
+AI (Claude) was used substantially in this project as a learning aid and coding assistant: explaining syntax and build tooling, assisting with debugging, and writing portions of the code, including the rounded-rectangle routine, the keyboard-input handling, the paddle bounce calculation, and the restructuring of the project into separate modules, among which was the initial main menu. The paddle, ball and wall mechanics were developed incrementally with its guidance.
 
 This project served as my introduction to C++ game development. In future projects, my intention is to confine AI to research and debugging, with the design and implementation of the code being my own.
