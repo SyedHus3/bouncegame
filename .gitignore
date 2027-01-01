@@ -4,3 +4,4 @@ release/
 BounceGame-mac(without_standard)/
 *.zip
 highscore.txt
+dist/
