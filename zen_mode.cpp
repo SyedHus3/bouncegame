@@ -1,6 +1,7 @@
 #include "zen_mode.hpp"
 #include "common.hpp"
 #include "elements.hpp"
+#include "physics.hpp"
 #include "highscore_calc.hpp"
 #include <cmath>
 #include <string>
@@ -114,7 +115,11 @@ void ZenMode::update(float dt, sf::RenderWindow& window, HighScoreManager& highs
     const bool touching = ball.getGlobalBounds().findIntersection(paddle.getGlobalBounds()).has_value();
     if (touching && ballVelocity.y > 0.f)
     {
-        ballVelocity.y = -ballVelocity.y;
+        const float speed = std::sqrt(ballVelocity.x * ballVelocity.x +
+                              ballVelocity.y * ballVelocity.y);
+                            ballVelocity = paddleBounce(ball.getPosition().x + ballRadius,
+                            paddle.getPosition().x + paddleWidth / 2.f,
+                            paddleWidth, speed);
         score++;
         highscore.updateZen(score);
         if (score % 5 == 0 && std::abs(ballVelocity.y) < maxSpeedY)

@@ -17,7 +17,8 @@ add_executable(bouncegame
     highscore_calc.cpp
     main_menu.cpp
     zen_mode.cpp
-    standard_mode.cpp)
+    standard_mode.cpp
+    physics.cpp)
     
 target_link_libraries(bouncegame PRIVATE SFML::Graphics)
 
