@@ -11,7 +11,7 @@ namespace
     const float paddleSpeed = 400.f;    // pixels per second
     const float ballRadius = 12.f;
     const float launchSpeedY = 325.f;
-    const float maxSpeedY = 800.f;
+    const float maxSpeedY = 1200.f;
 }
 
 ZenMode::ZenMode()
