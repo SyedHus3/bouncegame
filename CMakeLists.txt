@@ -16,7 +16,8 @@ add_executable(bouncegame
     elements.cpp
     main_menu.cpp
     zen_mode.cpp
-    standard_mode.cpp)
+    standard_mode.cpp
+    physics.cpp)
     
 target_link_libraries(bouncegame PRIVATE SFML::Graphics)
 
