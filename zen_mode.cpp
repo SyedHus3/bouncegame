@@ -14,7 +14,7 @@ namespace
 {
     const float paddleWidth = 150.f;
     const float paddleHeight = 20.f;
-    const float paddleSpeed = 400.f;    // pixels per second
+    const float paddleSpeed = 550.f;    // pixels per second
     const float ballRadius = 12.f;
     const float launchSpeedY = 325.f;
     const float maxSpeedY = 1200.f;
