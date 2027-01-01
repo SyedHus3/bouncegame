@@ -27,6 +27,13 @@ int main(int argc, char* argv[])
     window.setFramerateLimit(500); 
     window.setKeyRepeatEnabled(false); 
 
+    //Logo print
+    sf::Image logo;
+    if(logo.loadFromFile("assets/logo.png"))
+    {
+    window.setIcon(logo);
+    }
+
 
 
     MainMenu menu(font);

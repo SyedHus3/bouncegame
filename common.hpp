@@ -8,6 +8,7 @@ inline const sf::Color beige(0xF5F0DCFF);
 
 
 
+
 enum class GameState
 {
     MainMenu,
