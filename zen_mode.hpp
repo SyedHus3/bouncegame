@@ -1,4 +1,5 @@
 #pragma once
+#include "highscore_calc.hpp"
 #include <SFML/Graphics.hpp>
 #include <random>
 
@@ -9,8 +10,8 @@ public:
 
     void start(sf::RenderWindow& window);   // called when picked from the menu
     void handleEvent(const sf::Event& event, sf::RenderWindow& window);
-    void update(float dt, sf::RenderWindow& window);
-    void draw(sf::RenderWindow& window) const;
+    void update(float dt, sf::RenderWindow& window, HighScoreManager& highscore);
+    void draw(sf::RenderWindow& window, const HighScoreManager& highscore) const;
 
 private:
     sf::ConvexShape paddle;

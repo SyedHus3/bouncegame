@@ -3,6 +3,8 @@
 #include <optional>
 #include "common.hpp"
 
+
+//Defining the things used in main menu
 class MainMenu
 {
 public:
@@ -20,5 +22,3 @@ private:
     sf::ConvexShape standardButton;
     sf::Text standardText;
 };
-
-//
