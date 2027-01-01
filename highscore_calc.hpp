@@ -18,6 +18,9 @@ class HighScoreManager
         void updateZen(int score);
         void updateStandard(int score);
         void updateScore(int score);
+
+        void load();
+        void save();
 };
 
 
