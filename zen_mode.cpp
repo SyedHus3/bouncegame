@@ -2,8 +2,13 @@
 #include "common.hpp"
 #include "elements.hpp"
 #include "physics.hpp"
+#include "highscore_calc.hpp"
 #include <cmath>
 #include <string>
+
+
+
+
 
 namespace
 {
@@ -31,7 +36,7 @@ void ZenMode::start(sf::RenderWindow& window)
     movingLeft = false;
     movingRight = false;
     score = 0;
-    window.setTitle("Zen Mode - Score: 0");
+    window.setTitle("Zen Mode");
 }
 
 void ZenMode::handleEvent(const sf::Event& event, sf::RenderWindow& window)
@@ -69,12 +74,12 @@ void ZenMode::handleEvent(const sf::Event& event, sf::RenderWindow& window)
 
         ballVelocity = {x, -launchSpeedY};
         score = 0;
-        window.setTitle("Zen Mode - Score: 0");
+        window.setTitle("Zen Mode");
         waiting = false;
     }
 }
 
-void ZenMode::update(float dt, sf::RenderWindow& window)
+void ZenMode::update(float dt, sf::RenderWindow& window, HighScoreManager& highscore)
 {
     // move the paddle
     if (movingLeft)
@@ -116,18 +121,23 @@ void ZenMode::update(float dt, sf::RenderWindow& window)
                             paddle.getPosition().x + paddleWidth / 2.f,
                             paddleWidth, speed);
         score++;
+        highscore.updateZen(score);
         if (score % 5 == 0 && std::abs(ballVelocity.y) < maxSpeedY)
             ballVelocity *= 1.2f;
-        window.setTitle("Zen Mode - Score: " + std::to_string(score));
+            window.setTitle("Zen Mode");
     }
 
     // missed
-    if (ball.getPosition().y >= windowHeight)
+    if (ball.getPosition().y >= windowHeight){
+        highscore.scoreText.setString("Score: " + std::to_string(0));
         waiting = true;
+    }
 }
 
-void ZenMode::draw(sf::RenderWindow& window) const
+void ZenMode::draw(sf::RenderWindow& window, const HighScoreManager& highscore) const
 {
     window.draw(paddle);
     window.draw(ball);
+    window.draw(highscore.scoreText);
+    window.draw(highscore.highScoreText);
 }

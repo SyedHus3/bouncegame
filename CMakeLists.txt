@@ -14,6 +14,7 @@ FetchContent_MakeAvailable(SFML)
 add_executable(bouncegame
     main.cpp
     elements.cpp
+    highscore_calc.cpp
     main_menu.cpp
     zen_mode.cpp
     standard_mode.cpp
