@@ -6,6 +6,7 @@ namespace
     const sf::Vector2f buttonSize(260.f, 65.f);
 }
 
+// implemeniting main menu
 MainMenu::MainMenu(const sf::Font& font)
     : title(font, "PADDLE", 64),
       zenButton(makeRoundedRect(buttonSize, buttonSize.y / 2.f)),

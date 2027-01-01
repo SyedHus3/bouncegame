@@ -3,6 +3,7 @@
 #include "main_menu.hpp"
 #include "zen_mode.hpp"
 #include "standard_mode.hpp"
+#include "highscore_calc.hpp"
 #include <filesystem>
 
 int main(int argc, char* argv[])
@@ -14,14 +15,19 @@ int main(int argc, char* argv[])
     sf::ContextSettings settings;
     settings.antiAliasingLevel = 16;
 
+    sf::Font font;
+    if (!font.openFromFile("assets/LiberationSans-Regular.ttf"))
+        return -1;
+
+
+    HighScoreManager highscore(font);
+
     sf::RenderWindow window(sf::VideoMode({800, 800}), "Main Menu",
                             sf::State::Windowed, settings);
     window.setFramerateLimit(500); 
     window.setKeyRepeatEnabled(false); 
 
-    sf::Font font;
-    if (!font.openFromFile("assets/LiberationSans-Regular.ttf"))
-        return -1;
+
 
     MainMenu menu(font);
     ZenMode zen;
@@ -67,17 +73,21 @@ int main(int argc, char* argv[])
         if (state == GameState::MainMenu)
             menu.update(window);
         else if (state == GameState::Zen)
-            zen.update(dt, window);
-        else
+            zen.update(dt, window, highscore);
+        else if (state == GameState::Standard)
             standard.update(dt, window);
 
         window.clear(beige);
         if (state == GameState::MainMenu)
             menu.draw(window);
         else if (state == GameState::Zen)
-            zen.draw(window);
-        else
+            zen.draw(window, highscore);
+        else if (state == GameState::Standard)
             standard.draw(window);
+        
+        
+        
         window.display();
+        
     }
 }
