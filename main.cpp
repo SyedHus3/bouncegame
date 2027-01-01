@@ -4,9 +4,14 @@
 #include "zen_mode.hpp"
 #include "standard_mode.hpp"
 #include "highscore_calc.hpp"
+#include <filesystem>
 
-int main()
+int main(int argc, char* argv[])
 {
+    const auto folder = std::filesystem::path(argv[0]).parent_path();
+    if (!folder.empty())
+        std::filesystem::current_path(folder);
+
     sf::ContextSettings settings;
     settings.antiAliasingLevel = 16;
 

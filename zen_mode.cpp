@@ -16,7 +16,7 @@ namespace
     const float paddleSpeed = 400.f;    // pixels per second
     const float ballRadius = 12.f;
     const float launchSpeedY = 325.f;
-    const float maxSpeedY = 800.f;
+    const float maxSpeedY = 1200.f;
 }
 
 ZenMode::ZenMode()
@@ -32,12 +32,36 @@ ZenMode::ZenMode()
 void ZenMode::start(sf::RenderWindow& window)
 {
     waiting = true;
+    movingLeft = false;
+    movingRight = false;
     score = 0;
     window.setTitle("Zen Mode");
 }
 
 void ZenMode::handleEvent(const sf::Event& event, sf::RenderWindow& window)
 {
+    // track the arrow keys with events (no macOS permission needed)
+    if (const auto* key = event.getIf<sf::Event::KeyPressed>())
+    {
+        if (key->code == sf::Keyboard::Key::Left)
+            movingLeft = true;
+        if (key->code == sf::Keyboard::Key::Right)
+            movingRight = true;
+    }
+    if (const auto* key = event.getIf<sf::Event::KeyReleased>())
+    {
+        if (key->code == sf::Keyboard::Key::Left)
+            movingLeft = false;
+        if (key->code == sf::Keyboard::Key::Right)
+            movingRight = false;
+    }
+    // a release can be missed if the window loses focus
+    if (event.is<sf::Event::FocusLost>())
+    {
+        movingLeft = false;
+        movingRight = false;
+    }
+
     if (waiting && event.is<sf::Event::KeyPressed>())
     {
         std::uniform_real_distribution<float> randomSpeed(300.f, 350.f);
@@ -57,9 +81,9 @@ void ZenMode::handleEvent(const sf::Event& event, sf::RenderWindow& window)
 void ZenMode::update(float dt, sf::RenderWindow& window, HighScoreManager& highscore)
 {
     // move the paddle
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+    if (movingLeft)
         paddle.move({-paddleSpeed * dt, 0.f});
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+    if (movingRight)
         paddle.move({paddleSpeed * dt, 0.f});
 
     // keep it on screen
